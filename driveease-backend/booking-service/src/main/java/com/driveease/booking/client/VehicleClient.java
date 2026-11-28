@@ -18,4 +18,9 @@ public interface VehicleClient {
     VehicleResponse getVehicleById(
             @PathVariable("id") Long id
     );
+
+    @GetMapping("/api/vehicles/{id}/driver")
+    DriverResponse getVehicleDriver(
+            @PathVariable("id") Long id
+    );
 }

@@ -19,5 +19,11 @@ public interface VehicleService {
 
     List<Vehicle> getAvailableVehicles();
 
+    List<Vehicle> getAvailableVehicles(Integer minPassengers);
+
     Vehicle updateStatus(Long id, String status);
+
+    Vehicle assignDriverToVehicle(Long vehicleId, Long driverId);
+
+    com.driveease.vehicle.entity.Driver getVehicleDriver(Long vehicleId);
 }

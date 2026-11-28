@@ -69,10 +69,13 @@ public class VehicleController {
     }
 
     @GetMapping("/available")
-    public ResponseEntity<List<Vehicle>> getAvailableVehicles() {
+    public ResponseEntity<List<Vehicle>> getAvailableVehicles(
+            @RequestParam(required = false) Integer minPassengers) {
 
         return ResponseEntity.ok(
-                vehicleService.getAvailableVehicles()
+                minPassengers == null
+                        ? vehicleService.getAvailableVehicles()
+                        : vehicleService.getAvailableVehicles(minPassengers)
         );
     }
 
@@ -92,5 +95,24 @@ public class VehicleController {
             @RequestParam String status) {
 
         return vehicleService.updateStatus(id, status);
+    }
+
+    @PutMapping("/{vehicleId}/driver/{driverId}")
+    public ResponseEntity<Vehicle> assignDriver(
+            @PathVariable Long vehicleId,
+            @PathVariable Long driverId) {
+
+        return ResponseEntity.ok(
+                vehicleService.assignDriverToVehicle(vehicleId, driverId)
+        );
+    }
+
+    @GetMapping("/{vehicleId}/driver")
+    public ResponseEntity<com.driveease.vehicle.entity.Driver> getVehicleDriver(
+            @PathVariable Long vehicleId) {
+
+        return ResponseEntity.ok(
+                vehicleService.getVehicleDriver(vehicleId)
+        );
     }
 }

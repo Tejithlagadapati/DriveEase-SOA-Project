@@ -18,9 +18,12 @@ import java.util.List;
 public class VehicleServiceImpl implements VehicleService {
 
 	private final VehicleRepository vehicleRepository;
+    private final com.driveease.vehicle.repository.DriverRepository driverRepository;
 
-    public VehicleServiceImpl(VehicleRepository vehicleRepository) {
+    public VehicleServiceImpl(VehicleRepository vehicleRepository,
+                              com.driveease.vehicle.repository.DriverRepository driverRepository) {
         this.vehicleRepository = vehicleRepository;
+        this.driverRepository = driverRepository;
     }
 	
 
@@ -43,6 +46,22 @@ public class VehicleServiceImpl implements VehicleService {
         vehicle.setVehicleType(request.getVehicleType());
         vehicle.setYear(request.getYear());
         vehicle.setDailyRate(request.getDailyRate());
+        if (request.getRatePerKm() != null) {
+            vehicle.setRatePerKm(request.getRatePerKm());
+        }
+        if (request.getMaxCapacity() != null) {
+            vehicle.setMaxCapacity(request.getMaxCapacity());
+        }
+        if (request.getDriverId() != null) {
+            com.driveease.vehicle.entity.Driver driver = driverRepository.findById(request.getDriverId())
+                    .orElseThrow(() -> new com.driveease.vehicle.exception.DriverNotFoundException(
+                            "Driver not found with id: " + request.getDriverId()));
+            vehicleRepository.findByDriverId(request.getDriverId()).ifPresent(other -> {
+                other.setDriver(null);
+                vehicleRepository.save(other);
+            });
+            vehicle.setDriver(driver);
+        }
         vehicle.setStatus(VehicleStatus.AVAILABLE);
 
         return vehicleRepository.save(vehicle);
@@ -74,6 +93,24 @@ public class VehicleServiceImpl implements VehicleService {
         vehicle.setVehicleType(request.getVehicleType());
         vehicle.setYear(request.getYear());
         vehicle.setDailyRate(request.getDailyRate());
+        if (request.getRatePerKm() != null) {
+            vehicle.setRatePerKm(request.getRatePerKm());
+        }
+        if (request.getMaxCapacity() != null) {
+            vehicle.setMaxCapacity(request.getMaxCapacity());
+        }
+        if (request.getDriverId() != null) {
+            com.driveease.vehicle.entity.Driver driver = driverRepository.findById(request.getDriverId())
+                    .orElseThrow(() -> new com.driveease.vehicle.exception.DriverNotFoundException(
+                            "Driver not found with id: " + request.getDriverId()));
+            vehicleRepository.findByDriverId(request.getDriverId()).ifPresent(other -> {
+                if (!other.getId().equals(id)) {
+                    other.setDriver(null);
+                    vehicleRepository.save(other);
+                }
+            });
+            vehicle.setDriver(driver);
+        }
 
         return vehicleRepository.save(vehicle);
     }
@@ -91,6 +128,20 @@ public class VehicleServiceImpl implements VehicleService {
 
         return vehicleRepository.findByStatus(
                 VehicleStatus.AVAILABLE
+        );
+    }
+
+    @Override
+    public List<Vehicle> getAvailableVehicles(Integer minPassengers) {
+        if (minPassengers == null) {
+            return getAvailableVehicles();
+        }
+        if (minPassengers < 1) {
+            throw new IllegalArgumentException("Minimum passengers must be at least 1");
+        }
+        return vehicleRepository.findByStatusAndMaxCapacityGreaterThanEqual(
+                VehicleStatus.AVAILABLE,
+                minPassengers
         );
     }
 
@@ -166,5 +217,35 @@ public class VehicleServiceImpl implements VehicleService {
         }
 
         return vehicleRepository.save(vehicle);
+    }
+
+    @Override
+    @org.springframework.transaction.annotation.Transactional
+    public Vehicle assignDriverToVehicle(Long vehicleId, Long driverId) {
+        Vehicle vehicle = getVehicleById(vehicleId);
+        com.driveease.vehicle.entity.Driver driver = driverRepository.findById(driverId)
+                .orElseThrow(() -> new com.driveease.vehicle.exception.DriverNotFoundException(
+                        "Driver not found with id: " + driverId));
+
+        // Safely release driver from any previous vehicle assignment
+        vehicleRepository.findByDriverId(driverId).ifPresent(otherVehicle -> {
+            if (!otherVehicle.getId().equals(vehicleId)) {
+                otherVehicle.setDriver(null);
+                vehicleRepository.save(otherVehicle);
+            }
+        });
+
+        vehicle.setDriver(driver);
+        return vehicleRepository.save(vehicle);
+    }
+
+    @Override
+    public com.driveease.vehicle.entity.Driver getVehicleDriver(Long vehicleId) {
+        Vehicle vehicle = getVehicleById(vehicleId);
+        if (vehicle.getDriver() == null) {
+            throw new com.driveease.vehicle.exception.DriverNotFoundException(
+                    "No driver assigned to vehicle with id: " + vehicleId);
+        }
+        return vehicle.getDriver();
     }
 }

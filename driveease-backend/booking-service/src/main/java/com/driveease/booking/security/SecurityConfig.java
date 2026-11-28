@@ -33,6 +33,12 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
+                .requestMatchers(
+                    "/swagger-ui/**",
+                    "/swagger-ui.html",
+                    "/v3/api-docs/**"
+                ).permitAll()
+
                 // Customers and admins can create bookings
                 .requestMatchers(
                     org.springframework.http.HttpMethod.POST,

@@ -24,17 +24,20 @@ public class BookingServiceImpl implements BookingService {
     private final VehicleClient vehicleClient;
     private final InternalVehicleClient internalVehicleClient;
     private final UserClient userClient;
+    private final com.driveease.booking.service.distance.DistanceCalculationService distanceCalculationService;
 
     public BookingServiceImpl(
             BookingRepository bookingRepository,
             VehicleClient vehicleClient,
             InternalVehicleClient internalVehicleClient,
-            UserClient userClient) {
+            UserClient userClient,
+            com.driveease.booking.service.distance.DistanceCalculationService distanceCalculationService) {
 
         this.bookingRepository = bookingRepository;
         this.vehicleClient = vehicleClient;
         this.internalVehicleClient = internalVehicleClient;
         this.userClient = userClient;
+        this.distanceCalculationService = distanceCalculationService;
     }
 
     // =========================================================
@@ -92,6 +95,19 @@ public class BookingServiceImpl implements BookingService {
                     "End date cannot be before start date"
             );
         }
+        
+     // Customer can create a booking only for themselves
+        if (!isAdmin()) {
+
+            Long currentUserId = getCurrentUserId();
+
+            if (!request.getUserId().equals(currentUserId)) {
+
+                throw new org.springframework.security.access.AccessDeniedException(
+                        "You can only create bookings for yourself"
+                );
+            }
+        }
 
         // 2. Validate User
         UserResponse user;
@@ -134,7 +150,46 @@ public class BookingServiceImpl implements BookingService {
             );
         }
 
-        // 5. Check overlapping bookings
+        // 5. Check vehicle assigned driver and rate per km
+        if (vehicle.getDriver() == null || vehicle.getDriverId() == null) {
+
+            throw new IllegalStateException(
+                    "Vehicle does not have an assigned driver"
+            );
+        }
+
+        if (vehicle.getRatePerKm() == null
+                || vehicle.getRatePerKm().compareTo(java.math.BigDecimal.ZERO) <= 0) {
+
+            throw new IllegalStateException(
+                    "Vehicle does not have a valid rate per kilometre"
+            );
+        }
+
+        // Validate vehicle capacity against requested passengers
+        if (vehicle.getMaxCapacity() == null || vehicle.getMaxCapacity() <= 0) {
+
+            throw new IllegalStateException(
+                    "Vehicle max capacity is not configured"
+            );
+        }
+
+        if (request.getNumberOfPassengers() == null || request.getNumberOfPassengers() < 1) {
+
+            throw new IllegalArgumentException(
+                    "Number of passengers must be at least 1"
+            );
+        }
+
+        if (request.getNumberOfPassengers() > vehicle.getMaxCapacity()) {
+
+            throw new IllegalArgumentException(
+                    "Number of passengers (" + request.getNumberOfPassengers()
+                            + ") exceeds vehicle max capacity (" + vehicle.getMaxCapacity() + ")"
+            );
+        }
+
+        // 6. Check overlapping bookings
         List<BookingStatus> activeStatuses = List.of(
                 BookingStatus.PENDING,
                 BookingStatus.CONFIRMED,
@@ -157,13 +212,53 @@ public class BookingServiceImpl implements BookingService {
             );
         }
 
-        // 6. Create booking
+        boolean overlappingDriverBooking =
+                bookingRepository
+                        .existsByDriverIdAndStatusInAndStartDateLessThanAndEndDateGreaterThan(
+                                vehicle.getDriverId(),
+                                activeStatuses,
+                                request.getEndDate(),
+                                request.getStartDate()
+                        );
+
+        if (overlappingDriverBooking) {
+
+            throw new IllegalStateException(
+                    "Assigned driver is already booked for the selected dates"
+            );
+        }
+
+        // 7. Calculate road distance and cost
+        java.math.BigDecimal distanceKm =
+                distanceCalculationService.calculateDistance(
+                        request.getSourcePlace(),
+                        request.getDestinationPlace()
+                );
+
+        if (distanceKm == null || distanceKm.compareTo(java.math.BigDecimal.ZERO) <= 0) {
+
+            throw new IllegalArgumentException(
+                    "Calculated distance must be greater than zero"
+            );
+        }
+
+        java.math.BigDecimal cost =
+                distanceKm.multiply(vehicle.getRatePerKm())
+                        .setScale(2, java.math.RoundingMode.HALF_UP);
+
+        // 8. Create booking
         Booking booking = new Booking();
 
         booking.setVehicleId(request.getVehicleId());
         booking.setUserId(request.getUserId());
         booking.setStartDate(request.getStartDate());
         booking.setEndDate(request.getEndDate());
+        booking.setSourcePlace(request.getSourcePlace());
+        booking.setDestinationPlace(request.getDestinationPlace());
+        booking.setDistanceKm(distanceKm);
+        booking.setCost(cost);
+        booking.setDriverId(vehicle.getDriverId());
+        booking.setNumberOfPassengers(request.getNumberOfPassengers());
 
         return bookingRepository.save(booking);
     }

@@ -22,6 +22,13 @@ public interface BookingRepository
             LocalDate endDate,
             LocalDate startDate
     );
+
+    boolean existsByDriverIdAndStatusInAndStartDateLessThanAndEndDateGreaterThan(
+            Long driverId,
+            List<BookingStatus> statuses,
+            LocalDate endDate,
+            LocalDate startDate
+    );
     
     List<Booking> findByUserId(Long userId);
     

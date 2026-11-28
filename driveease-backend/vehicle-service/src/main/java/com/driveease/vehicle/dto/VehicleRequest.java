@@ -29,6 +29,14 @@ public class VehicleRequest {
     @DecimalMin(value = "0.0", inclusive = false)
     private BigDecimal dailyRate;
 
+    @DecimalMin(value = "0.0", inclusive = false, message = "Rate per km must be greater than zero")
+    private BigDecimal ratePerKm;
+
+    @Min(value = 1, message = "Max capacity must be at least 1")
+    private Integer maxCapacity;
+
+    private Long driverId;
+
     // Getters
 
     public String getRegistrationNumber() {
@@ -53,6 +61,30 @@ public class VehicleRequest {
 
     public BigDecimal getDailyRate() {
         return dailyRate;
+    }
+
+    public BigDecimal getRatePerKm() {
+        return ratePerKm;
+    }
+
+    public void setRatePerKm(BigDecimal ratePerKm) {
+        this.ratePerKm = ratePerKm;
+    }
+
+    public Integer getMaxCapacity() {
+        return maxCapacity;
+    }
+
+    public void setMaxCapacity(Integer maxCapacity) {
+        this.maxCapacity = maxCapacity;
+    }
+
+    public Long getDriverId() {
+        return driverId;
+    }
+
+    public void setDriverId(Long driverId) {
+        this.driverId = driverId;
     }
 
     // Setters

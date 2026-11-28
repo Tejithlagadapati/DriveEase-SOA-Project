@@ -272,3 +272,44 @@
 2026-09-20 12:01:54.559: [INFO] BookmarkModelLoaded, ids_reassigned: 0
 2026-09-20 12:01:54.559: [INFO] BookmarksLoadDropped droppedNodes=0
 2026-09-20 12:01:54.559: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-09-20 13:24:04.373: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-09-21 06:25:01.981: [INFO] CurrentProfilePath: C:\Users\tejit\My_Projects\DriveEase-SOA\driveease-backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-09-21 06:25:01.981: [INFO] Profiles total count: 1
+2026-09-21 06:25:01.981: [INFO] Profile: name=Profile 1 path=C:\Users\tejit\My_Projects\DriveEase-SOA\driveease-backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-09-19T17:32:20.643Z
+2026-09-21 06:25:01.981: [INFO] LastUsedProfileDir: C:\Users\tejit\My_Projects\DriveEase-SOA\driveease-backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-09-21 06:25:01.981: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\tejit\My_Projects\DriveEase-SOA\driveease-backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-09-19T17:32:20.643Z
+2026-09-21 06:25:01.981: [INFO] OnDoneLoading sync enabled: 0
+2026-09-21 06:25:01.981: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-09-21 06:25:01.981: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-09-21 06:25:01.981: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-09-21 07:14:32.672: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-10-30 16:47:35.781: [INFO] CurrentProfilePath: C:\Users\tejit\My_Projects\DriveEase-SOA\driveease-backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-10-30 16:47:35.781: [INFO] Profiles total count: 1
+2026-10-30 16:47:35.781: [INFO] Profile: name=Profile 1 path=C:\Users\tejit\My_Projects\DriveEase-SOA\driveease-backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-09-19T17:32:20.643Z
+2026-10-30 16:47:35.781: [INFO] LastUsedProfileDir: C:\Users\tejit\My_Projects\DriveEase-SOA\driveease-backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-10-30 16:47:35.781: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\tejit\My_Projects\DriveEase-SOA\driveease-backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-09-19T17:32:20.643Z
+2026-10-30 16:47:35.781: [INFO] OnDoneLoading sync enabled: 0
+2026-10-30 16:47:35.781: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-10-30 16:47:35.781: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-10-30 16:47:35.781: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-10-30 16:48:46.251: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-28 13:11:38.630: [INFO] CurrentProfilePath: C:\Users\tejit\My_Projects\DriveEase-SOA\driveease-backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-28 13:11:38.630: [INFO] Profiles total count: 1
+2026-11-28 13:11:38.630: [INFO] Profile: name=Profile 1 path=C:\Users\tejit\My_Projects\DriveEase-SOA\driveease-backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-09-19T17:32:20.643Z
+2026-11-28 13:11:38.630: [INFO] LastUsedProfileDir: C:\Users\tejit\My_Projects\DriveEase-SOA\driveease-backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-28 13:11:38.630: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\tejit\My_Projects\DriveEase-SOA\driveease-backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-09-19T17:32:20.643Z
+2026-11-28 13:11:38.630: [INFO] OnDoneLoading sync enabled: 0
+2026-11-28 13:11:38.630: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-28 13:11:38.630: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-28 13:11:38.630: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-28 13:12:03.701: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-28 19:40:09.641: [INFO] CurrentProfilePath: C:\Users\tejit\My_Projects\DriveEase-SOA\driveease-backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-28 19:40:09.641: [INFO] Profiles total count: 1
+2026-11-28 19:40:09.641: [INFO] Profile: name=Profile 1 path=C:\Users\tejit\My_Projects\DriveEase-SOA\driveease-backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-09-19T17:32:20.643Z
+2026-11-28 19:40:09.641: [INFO] LastUsedProfileDir: C:\Users\tejit\My_Projects\DriveEase-SOA\driveease-backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-28 19:40:09.641: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\tejit\My_Projects\DriveEase-SOA\driveease-backend\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-09-19T17:32:20.643Z
+2026-11-28 19:40:09.641: [INFO] OnDoneLoading sync enabled: 0
+2026-11-28 19:40:09.641: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-28 19:40:09.641: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-28 19:40:09.641: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-28 20:25:00.470: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

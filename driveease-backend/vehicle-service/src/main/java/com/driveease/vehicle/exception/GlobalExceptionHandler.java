@@ -29,6 +29,18 @@ public class GlobalExceptionHandler {
                 ));
     }
 
+    @ExceptionHandler(DriverNotFoundException.class)
+    public ResponseEntity<?> handleDriverNotFound(
+            DriverNotFoundException ex) {
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(Map.of(
+                        "timestamp", LocalDateTime.now(),
+                        "error", ex.getMessage()
+                ));
+    }
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<?> handleIllegalArgument(
             IllegalArgumentException ex) {

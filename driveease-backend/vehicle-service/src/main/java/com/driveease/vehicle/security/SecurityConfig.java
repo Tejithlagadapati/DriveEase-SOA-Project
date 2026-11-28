@@ -30,6 +30,45 @@ public class SecurityConfig {
             		
             	.requestMatchers("/api/internal/**").permitAll()
 
+            	.requestMatchers(
+            	    "/swagger-ui/**",
+            	    "/swagger-ui.html",
+            	    "/v3/api-docs/**"
+            	).permitAll()
+
+                // Driver endpoints
+                .requestMatchers(
+                    org.springframework.http.HttpMethod.GET,
+                    "/api/drivers",
+                    "/api/drivers/*"
+                ).hasAnyRole("CUSTOMER", "ADMIN")
+
+                .requestMatchers(
+                    org.springframework.http.HttpMethod.POST,
+                    "/api/drivers"
+                ).hasRole("ADMIN")
+
+                .requestMatchers(
+                    org.springframework.http.HttpMethod.PUT,
+                    "/api/drivers/*"
+                ).hasRole("ADMIN")
+
+                .requestMatchers(
+                    org.springframework.http.HttpMethod.DELETE,
+                    "/api/drivers/*"
+                ).hasRole("ADMIN")
+
+                // Vehicle driver assignment endpoints
+                .requestMatchers(
+                    org.springframework.http.HttpMethod.PUT,
+                    "/api/vehicles/*/driver/*"
+                ).hasRole("ADMIN")
+
+                .requestMatchers(
+                    org.springframework.http.HttpMethod.GET,
+                    "/api/vehicles/*/driver"
+                ).hasAnyRole("CUSTOMER", "ADMIN")
+
                 // Anyone with a valid JWT can view vehicles
                 .requestMatchers(
                     org.springframework.http.HttpMethod.GET,

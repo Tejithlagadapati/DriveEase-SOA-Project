@@ -17,6 +17,16 @@ public interface VehicleRepository
     List<Vehicle> findByStatus(
             VehicleStatus status);
 
+    List<Vehicle> findByStatusAndMaxCapacityGreaterThanEqual(
+            VehicleStatus status,
+            Integer minCapacity);
+
     boolean existsByRegistrationNumber(
             String registrationNumber);
+
+    Optional<Vehicle> findByDriverId(
+            Long driverId);
+
+    boolean existsByDriverId(
+            Long driverId);
 }

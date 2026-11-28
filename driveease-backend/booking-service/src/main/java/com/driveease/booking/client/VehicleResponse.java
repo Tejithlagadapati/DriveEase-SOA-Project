@@ -11,9 +11,40 @@ public class VehicleResponse {
     private String vehicleType;
     private Integer year;
     private BigDecimal dailyRate;
+    private BigDecimal ratePerKm;
+    private Integer maxCapacity;
+    private DriverResponse driver;
     private String status;
 
     public VehicleResponse() {
+    }
+
+    public Integer getMaxCapacity() {
+        return maxCapacity;
+    }
+
+    public void setMaxCapacity(Integer maxCapacity) {
+        this.maxCapacity = maxCapacity;
+    }
+
+    public BigDecimal getRatePerKm() {
+        return ratePerKm;
+    }
+
+    public void setRatePerKm(BigDecimal ratePerKm) {
+        this.ratePerKm = ratePerKm;
+    }
+
+    public DriverResponse getDriver() {
+        return driver;
+    }
+
+    public void setDriver(DriverResponse driver) {
+        this.driver = driver;
+    }
+
+    public Long getDriverId() {
+        return driver != null ? driver.getId() : null;
     }
 
     public Long getId() {

@@ -24,6 +24,24 @@ public class Booking {
     @Column(nullable = false)
     private LocalDate endDate;
 
+    @Column(name = "source_place")
+    private String sourcePlace;
+
+    @Column(name = "destination_place")
+    private String destinationPlace;
+
+    @Column(name = "distance_km", precision = 10, scale = 2)
+    private java.math.BigDecimal distanceKm;
+
+    @Column(name = "cost", precision = 12, scale = 2)
+    private java.math.BigDecimal cost;
+
+    @Column(name = "driver_id")
+    private Long driverId;
+
+    @Column(name = "number_of_passengers")
+    private Integer numberOfPassengers;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private BookingStatus status;
@@ -99,6 +117,54 @@ public class Booking {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public String getSourcePlace() {
+        return sourcePlace;
+    }
+
+    public void setSourcePlace(String sourcePlace) {
+        this.sourcePlace = sourcePlace;
+    }
+
+    public String getDestinationPlace() {
+        return destinationPlace;
+    }
+
+    public void setDestinationPlace(String destinationPlace) {
+        this.destinationPlace = destinationPlace;
+    }
+
+    public java.math.BigDecimal getDistanceKm() {
+        return distanceKm;
+    }
+
+    public void setDistanceKm(java.math.BigDecimal distanceKm) {
+        this.distanceKm = distanceKm;
+    }
+
+    public java.math.BigDecimal getCost() {
+        return cost;
+    }
+
+    public void setCost(java.math.BigDecimal cost) {
+        this.cost = cost;
+    }
+
+    public Long getDriverId() {
+        return driverId;
+    }
+
+    public void setDriverId(Long driverId) {
+        this.driverId = driverId;
+    }
+
+    public Integer getNumberOfPassengers() {
+        return numberOfPassengers;
+    }
+
+    public void setNumberOfPassengers(Integer numberOfPassengers) {
+        this.numberOfPassengers = numberOfPassengers;
     }
 
     @PrePersist

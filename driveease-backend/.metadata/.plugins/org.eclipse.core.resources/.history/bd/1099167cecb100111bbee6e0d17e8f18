@@ -1,5 +1,0 @@
-package com.driveease.vehicle.dto;
-
-public class VehicleRequest {
-
-}

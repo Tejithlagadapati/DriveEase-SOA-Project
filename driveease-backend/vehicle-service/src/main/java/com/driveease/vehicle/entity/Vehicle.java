@@ -31,6 +31,16 @@ public class Vehicle {
     @Column(nullable = false)
     private BigDecimal dailyRate;
 
+    @Column(name = "rate_per_km", precision = 10, scale = 2)
+    private BigDecimal ratePerKm;
+
+    @Column(name = "max_capacity")
+    private Integer maxCapacity;
+
+    @OneToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "driver_id", unique = true)
+    private Driver driver;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private VehicleStatus status;
@@ -71,6 +81,30 @@ public class Vehicle {
 
     public BigDecimal getDailyRate() {
         return dailyRate;
+    }
+
+    public BigDecimal getRatePerKm() {
+        return ratePerKm;
+    }
+
+    public void setRatePerKm(BigDecimal ratePerKm) {
+        this.ratePerKm = ratePerKm;
+    }
+
+    public Integer getMaxCapacity() {
+        return maxCapacity;
+    }
+
+    public void setMaxCapacity(Integer maxCapacity) {
+        this.maxCapacity = maxCapacity;
+    }
+
+    public Driver getDriver() {
+        return driver;
+    }
+
+    public void setDriver(Driver driver) {
+        this.driver = driver;
     }
 
     public VehicleStatus getStatus() {
