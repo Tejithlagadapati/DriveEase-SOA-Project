@@ -1,0 +1,121 @@
+
+services:
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:17
+    container_name: driveease-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - driveease_postgres_data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+ 
+  # Eureka Server
+  eureka-server:
+    build:
+      context: ../../driveease-backend/eureka-server
+      dockerfile: Dockerfile
+    container_name: driveease-eureka
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8761:8761"
+    environment:
+      EUREKA_CLIENT_REGISTER_WITH_EUREKA: "false"
+      EUREKA_CLIENT_FETCH_REGISTRY: "false"
+
+  # User Service
+  user-service:
+    build:
+      context: ../../driveease-backend/user-service
+      dockerfile: Dockerfile
+    container_name: driveease-user
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/driveease_user
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+
+  # Vehicle Service
+  vehicle-service:
+    build:
+      context: ../../driveease-backend/vehicle-service
+      dockerfile: Dockerfile
+    container_name: driveease-vehicle
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/driveease_vehicle
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      JWT_SECRET: ${JWT_SECRET}
+      INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+
+  # Booking Service
+  booking-service:
+    build:
+      context: ../../driveease-backend/booking-service
+      dockerfile: Dockerfile
+    container_name: driveease-booking
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/driveease_booking
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      JWT_SECRET: ${JWT_SECRET}
+      INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY}
+      DISTANCE_PROVIDER_URL: ${DISTANCE_PROVIDER_URL}
+      DISTANCE_PROVIDER_API_KEY: ${DISTANCE_PROVIDER_API_KEY}
+      DISTANCE_PROVIDER_TIMEOUT: ${DISTANCE_PROVIDER_TIMEOUT}
+      DISTANCE_PROVIDER_ENABLED: ${DISTANCE_PROVIDER_ENABLED}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: ../../driveease-backend/api-gateway
+      dockerfile: Dockerfile
+    container_name: driveease-gateway
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    environment:
+      EUREKA_URL: http://eureka-server:8761/eureka/
+      JWT_SECRET: ${JWT_SECRET}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS}
+    depends_on:
+      - eureka-server
+      - user-service
+      - vehicle-service
+      - booking-service
+
+volumes:
+  driveease_postgres_data:

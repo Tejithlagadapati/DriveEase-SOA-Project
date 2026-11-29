@@ -23,3 +23,25 @@ Thumbs.db
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# DriveEase database backups
+deployment/backups/
+
+# Deployment environment secrets
+deployment/docker/.env
+
+# DriveEase database backups
+deployment/backups/
+
+# Deployment environment secrets
+deployment/docker/.env
+
+# Terraform generated files and state
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+# IDE workspace
+.metadata/
